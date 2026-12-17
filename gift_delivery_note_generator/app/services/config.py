@@ -18,7 +18,6 @@ from gift_delivery_note_generator.gifts import Gift, GiftCategory, GiftService, 
 from ..constants.env_variables import PATH_ENV_VARIABLES, REQUIRED_ENV_VARIABLES
 from ..models.config import Config
 
-
 if TYPE_CHECKING:
     from gift_delivery_note_generator.gifts import GiftProperty
 
