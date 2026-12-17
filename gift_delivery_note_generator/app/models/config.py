@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from pathlib import Path
 
-from gift_delivery_note_generator.document_parser import Gift, GiftStore, Order
+from gift_delivery_note_generator.gifts import Gift, GiftStore, Order
 
 
 @dataclass
