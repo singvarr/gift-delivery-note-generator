@@ -16,3 +16,7 @@ Claude outputs
 !**/settings/**/__init__.py
 !**/settings/**/*.pyi
 !tests/**/settings/**/test_*.py
+
+tests/fixtures/**
+!tests/fixtures/**/
+!tests/fixtures/**/*.pyi
