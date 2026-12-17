@@ -15,3 +15,4 @@ Claude outputs
 !**/settings/**/
 !**/settings/**/__init__.py
 !**/settings/**/*.pyi
+!tests/**/settings/**/test_*.py

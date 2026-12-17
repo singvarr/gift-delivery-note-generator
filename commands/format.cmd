@@ -1,1 +1,1 @@
-black ./gift_delivery_note_generator
+black ./gift_delivery_note_generator ./tests
