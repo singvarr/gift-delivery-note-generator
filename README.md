@@ -29,3 +29,13 @@ Run this command for generation of delivery notes:
 ```sh
 python -m gift_delivery_note_generator.main --order {{PATH_TO_YOUR_JSON}}
 ```
+
+## Running tests
+
+Tests live in [tests](./tests) and use pytest (configured in [pyproject.toml](./pyproject.toml)):
+
+```sh
+pytest
+```
+
+or `commands\test.cmd`, which forwards any extra arguments to pytest.
