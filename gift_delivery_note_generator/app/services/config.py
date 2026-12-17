@@ -2,7 +2,6 @@ import os
 import argparse
 from pathlib import Path
 from json import load
-from typing import TYPE_CHECKING
 
 from dacite import from_dict, Config as DaciteConfig
 from dotenv import load_dotenv
@@ -13,13 +12,17 @@ from gift_delivery_note_generator.excel_table_parser.settings.gift_stores import
 from gift_delivery_note_generator.excel_table_parser.settings.gift_properties_mappings import (
     GIFT_PROPERTIES_MAPPINGS,
 )
-from gift_delivery_note_generator.gifts import Gift, GiftCategory, GiftService, GiftStore, Order
+from gift_delivery_note_generator.gifts import (
+    Gift,
+    GiftCategory,
+    GiftProperty,
+    GiftService,
+    GiftStore,
+    Order,
+)
 
 from ..constants.env_variables import PATH_ENV_VARIABLES, REQUIRED_ENV_VARIABLES
 from ..models.config import Config
-
-if TYPE_CHECKING:
-    from gift_delivery_note_generator.gifts import GiftProperty
 
 
 class ConfigService:
@@ -85,7 +88,7 @@ class ConfigService:
         gifts_parser = ExcelTableParser[Gift](gifts_table_settings, Gift, GIFT_MAPPINGS)
         gifts = gifts_parser.run()
 
-        GiftService.match_gifts_with_properties(gifts=gifts, gift_properties=gift_properties)
+        GiftService.match_gifts_with_properties(gifts=gifts, properties=gift_properties)
 
         gift_stores_table_settings = TableSettings(
             path=settings_table_path,
