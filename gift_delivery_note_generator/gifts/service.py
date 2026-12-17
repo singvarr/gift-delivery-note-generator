@@ -1,5 +1,6 @@
 from .models.gift import Gift
 from .models.gift_property import GiftProperty
+from .utils.sort_by_priority import sort_by_priority
 
 
 class GiftService:
@@ -18,5 +19,5 @@ class GiftService:
                     comment=variation.comment,
                     priority=variation.priority,
                 )
-                for variation in matching_variations
+                for variation in sort_by_priority(matching_variations)
             ]
