@@ -2,6 +2,7 @@ import os
 import argparse
 from pathlib import Path
 from json import load
+from typing import TYPE_CHECKING
 
 from dacite import from_dict, Config as DaciteConfig
 from dotenv import load_dotenv
@@ -9,15 +10,17 @@ from dotenv import load_dotenv
 from gift_delivery_note_generator.excel_table_parser import ExcelTableParser, TableSettings
 from gift_delivery_note_generator.excel_table_parser.settings.gift_mappings import GIFT_MAPPINGS
 from gift_delivery_note_generator.excel_table_parser.settings.gift_stores import GIFT_STORES
-from gift_delivery_note_generator.document_parser import (
-    Gift,
-    GiftStore,
-    GiftCategory,
-    Order,
+from gift_delivery_note_generator.excel_table_parser.settings.gift_properties_mappings import (
+    GIFT_PROPERTIES_MAPPINGS,
 )
+from gift_delivery_note_generator.gifts import Gift, GiftCategory, GiftService, GiftStore, Order
 
 from ..constants.env_variables import PATH_ENV_VARIABLES, REQUIRED_ENV_VARIABLES
 from ..models.config import Config
+
+
+if TYPE_CHECKING:
+    from gift_delivery_note_generator.gifts import GiftProperty
 
 
 class ConfigService:
@@ -65,12 +68,25 @@ class ConfigService:
 
         settings_table_path = paths["SETTING_TABLE_PATH"]
 
+        gift_properties_table_settings = TableSettings(
+            path=settings_table_path,
+            table_name=os.environ["GIFT_PROPERTIES_TABLE"],
+        )
+        gift_properties_parser = ExcelTableParser[GiftProperty](
+            gift_properties_table_settings,
+            GiftProperty,
+            GIFT_PROPERTIES_MAPPINGS,
+        )
+        gift_properties = gift_properties_parser.run()
+
         gifts_table_settings = TableSettings(
             path=settings_table_path,
             table_name=os.environ["GIFTS_TABLE"],
         )
         gifts_parser = ExcelTableParser[Gift](gifts_table_settings, Gift, GIFT_MAPPINGS)
         gifts = gifts_parser.run()
+
+        GiftService.match_gifts_with_properties(gifts=gifts, gift_properties=gift_properties)
 
         gift_stores_table_settings = TableSettings(
             path=settings_table_path,
